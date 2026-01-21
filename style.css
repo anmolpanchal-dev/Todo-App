@@ -1,0 +1,121 @@
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.todoApp{
+    background: #ffffff;
+    width: 520px;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    animation: pop 0.6s ease;
+}
+
+@keyframes pop{
+    from{ transform: scale(0.9); opacity: 0; }
+    to{ transform: scale(1); opacity: 1; }
+}
+
+.todoApp h2{
+    text-align: center;
+    margin-bottom: 25px;
+    color: #444;
+}
+
+#inputSection{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.inputSec{
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.inputSec:focus{
+    border-color: #667eea;
+    box-shadow: 0 0 6px rgba(102,126,234,0.4);
+}
+
+#input{
+    flex: 2;
+}
+#date{
+    flex: 1;
+}
+
+#addBtn{
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#addBtn:hover{
+    transform: scale(1.05);
+}
+
+#displayTodo{
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.todoRow{
+    display: flex;
+    align-items: center;
+    background: #f7f7f7;
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    animation: slide 0.4s ease;
+}
+
+@keyframes slide{
+    from{ transform: translateY(15px); opacity: 0; }
+    to{ transform: translateY(0); opacity: 1; }
+}
+
+.todoRow p{
+    flex: 1;
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+}
+
+.deleteBtn{
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.deleteBtn:hover{
+    transform: rotate(-5deg) scale(1.1);
+}
+#displayTodo::-webkit-scrollbar{
+    width: 6px;
+}
+#displayTodo::-webkit-scrollbar-thumb{
+    background: #667eea;
+    border-radius: 10px;
+}
